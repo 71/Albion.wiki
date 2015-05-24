@@ -1,4 +1,5 @@
-*That was expected: V2 checks more for errors, and throws exceptions. Only Ask() can be improved now...*
+*That was expected: V2 checks for errors, and throws exceptions whereas V1 doesn't. 
+Only Ask() can be improved now...*
 
 ## Benchmarks:
 The following code is executed:
