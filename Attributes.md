@@ -1,0 +1,41 @@
+# Using attributes
+## Extension
+```csharp
+[Extension]
+public static class Commands { }
+```
+### Named parameters:
+string **ID:** In ```A2.ExtensionID```
+
+## Sentence
+```csharp
+[Sentence("Hello {world}")]
+public static void Command(string world) { }
+```
+
+### Named parameters:
+string **ID:** In ```A2.ID```  
+string **Description:** In ```Suggestion.Description```
+
+## AConvert
+*By default, only strings are passed as parameters in a Sentence Method.*  
+*AConvert allows you to convert to something else than a string, and thus pass parameters such as integers, doubles, dates...*
+```csharp
+// Automatically convert; supports int, double and string integers
+public static void Command([AConvert]int i) { }
+// Manually convert
+public static void Command([AConvert()]int i) { }
+```
+
+### Auto - *[AConvert]*
+Attempts to convert using ```Albion.Convert.Auto(string)```
+
+### Manual - *[AConvert(string MethodName)]*
+Attempts to convert using ```Albion.Convert.<s>```  
+Currently, only a few methods are included in Albion.Convert:
+- TimeSpan In(string)
+- int Number(string)
+- string Number(int)
+
+### Named parameters
+Type **Converter:** When manually converting, uses ```<Converter>.<MethodName>()``` instead of ```Albion.Converter.<MethodName>()```
