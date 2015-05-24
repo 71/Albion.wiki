@@ -19,10 +19,10 @@ using ``` System.Diagnostics.Stopwatch ```
 
 ## Results:
 #### V2
-**Find and execute methods:** 74.5 ms
+**Find and execute methods:** 74.5 ms  
 **Suggest methods:** *Unknown*
 #### V1
-**Find and execute methods:** 58.1 ms
+**Find and execute methods:** 58.1 ms  
 **Suggest methods:** 176 ms
 ##### System specs:
 ```
