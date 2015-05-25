@@ -14,7 +14,7 @@ public static string Count([AConvert]int one, [AConvert]int two) { }
 # Using the engine
 ## Create it
 ```csharp
-V2 v2 = new Albion.V2();
+V2 v2 = new Albion.V2("en-US");
 ```
 ## Add extensions
 ```csharp
