@@ -5,7 +5,8 @@
 public static class Commands { }
 ```
 ### Named parameters:
-string **ID:** In ```A2.ExtensionID```
+string **ID:** In ```A2.ExtensionID```  
+string **Lang:** Of format "en-US," sets every method's default language.
 
 ## Sentence
 ```csharp
@@ -16,6 +17,7 @@ public static void Command(string world) { }
 ### Named parameters:
 string **ID:** In ```A2.ID```  
 string **Description:** In ```Suggestion.Description```
+string **Lang:** Of format "en-US," overrides the default language.
 
 ## AConvert
 *By default, only strings are passed as parameters in a Sentence Method.*  
