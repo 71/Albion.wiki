@@ -8,27 +8,27 @@ public static class Commands { }
 ```csharp
 // In a static class with an Extension Attribute
 [Sentence("Count from {one} to {two}")]
-public static string Count([AConvert]int one, [AConvert]int two) { }
+public static string Count([Converter]int one, [Converter]int two) { }
 ```
 
 # Using the engine
 ## Create it
 ```csharp
-V2 v2 = new Albion.V2("en-US");
+Engine e = new Engine("en-US");
 ```
 ## Add extensions
 ```csharp
-v2.Subscribe( typeof(Commands), ... );
+e.Subscribe( typeof(Commands), ... );
 ```
 ## Asking for an Answer
 ```csharp
-A2 answer = v2.Ask("Count from ten to a hundred and twenty-nine.");
+Answer answer = e.Ask("Count from ten to a hundred and twenty-nine.");
 ```
 ## Using the Answer
 ```csharp
 string result;
 if (answer.Failed) throw answer.Error;
-else result = answer.Call();
+else result = (string)answer.Call();
 ```
 ## (Optional: Add extensions from PCL)
 *Warning: only a few devices can do that.*
