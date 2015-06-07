@@ -1,6 +1,3 @@
-*That was expected: V2 checks for errors, and throws exceptions whereas V1 doesn't. 
-Only Ask() can be improved now...*
-
 ## Benchmarks:
 The following code is executed:
 ```csharp
