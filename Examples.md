@@ -26,3 +26,21 @@ public static string Greet(Sentence s, string you)
     else return "Holà!";
 }
 ````
+
+## Display suggestions in a Console Application
+### The full command will be in grey, the matched text in white and the description in cyan.
+````csharp
+string input = Console.ReadLine();
+Console.WriteLine();
+foreach (Suggestion s in e.Suggest(input))
+{
+    Console.ForegroundColor = ConsoleColor.Gray;
+    Console.Write(s.Result[0]);
+    Console.ForegroundColor = ConsoleColor.White;
+    Console.Write(s.Result[1]);
+    Console.ForegroundColor = ConsoleColor.Gray;
+    Console.Write(s.Result[2] + "\n");
+    Console.ForegroundColor = ConsoleColor.Cyan;
+    Console.WriteLine( (s.Description == "" ? "No description available" : s.Description) + "\n" );
+}
+````
