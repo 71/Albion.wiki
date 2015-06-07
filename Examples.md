@@ -44,3 +44,30 @@ foreach (Suggestion s in e.Suggest(input))
     Console.WriteLine( (s.Description == "" ? "No description available" : s.Description) + "\n" );
 }
 ````
+## Use a non-static class to get informations
+````csharp
+[Extension]
+public class Stats
+{
+    public string LastCommand = "";
+
+    [Sentence("What's my last question?"]
+    public static string Last() 
+    { 
+        return LastCommand;
+    }
+}
+...
+Stats stats = new Stats();
+
+Engine e = new Engine();
+e.Subscribe<Stats>(stats);
+e.Subscribe( typeof(Translator) ); // note: it doesn't exist.
+
+string input = "Translate 'Adieu' to English";
+stats.LastCommand = input;
+e.Ask(input);
+
+string l = e.Ask("What's my last question?").Call();
+// l == "Translate 'Adieu' to English"
+````
