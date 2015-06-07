@@ -7,7 +7,7 @@ public static class Commands { }
 ## Sentence method
 ```csharp
 // In a static class with an Extension Attribute
-[Sentence("Count from {one} to {two}")]
+[Sentence("Count from {one} to {two}", "Display every number between {one} and {two}")]
 public static string Count([Converter]int one, [Converter]int two) { }
 ```
 
