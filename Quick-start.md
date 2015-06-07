@@ -19,6 +19,7 @@ Engine e = new Engine("en-US");
 ## Add extensions
 ```csharp
 e.Subscribe( typeof(Commands), ... );
+e.Subscribe<MyExtension>( new MyExtension() );
 ```
 ## Asking for an Answer
 ```csharp
