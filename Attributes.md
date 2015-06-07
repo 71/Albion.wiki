@@ -18,7 +18,7 @@ public static void Command(string world) { }
 
 ### Named parameters:
 string **ID:** In ```A2.ID```  
-string **Description:** In ```Suggestion.Description```
+string **Description:** In ```Suggestion.Description```  
 string **Lang:** Of format "en-US," overrides the default (extension's) language.
 
 ## Converter
