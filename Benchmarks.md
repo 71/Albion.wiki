@@ -3,34 +3,67 @@ Only Ask() can be improved now...*
 
 ## Benchmarks:
 The following code is executed:
-````csharp
-int i = 1000;
+```csharp
+Stopwatch sub = Stopwatch.StartNew();
+Engine e = new Engine("en-US");
+e.Subscribe(typeof(Commands));
+sub.Stop();
 
-// V2: Find and execute 1000 methods.
-for (int s = 0; s < i; s++) v2.Ask("Hey Greg!").Call();
+Stopwatch success = Stopwatch.StartNew();
+for (int s = 0; s < i; s++) e.Ask("Remind me to do my homework in " + s + " minutes").Call();
+success.Stop();
 
-// V1: Find and execute 1000 methods.
-for (int s = 0; s < i; s++) v1.Ex("Hey Greg!").Call();
-// V1: Suggest 1000 methods
-for (int s = 0; s < i; s++) v1.Suggest("Hey Greg!");
+Stopwatch suggest = Stopwatch.StartNew();
+for (int s = 0; s < i; s++) e.Suggest("Hey Greg!");
+suggest.Stop();
 
-// Converting integer to string
-for (int s = 0; s < i; s++) Albion.Convert.Number(s);
-// Converting string to integer
-for (int s = 0; s < i; s++) Albion.Convert.Number("Five hundred and twenty-one");
+Stopwatch fail = Stopwatch.StartNew();
+for (int s = 0; s < i; s++) e.Ask("HELLOYOU");
+fail.Stop();
+
+return "Initialized Albion V1 in " + sub.Elapsed.TotalMilliseconds + " milliseconds.\n"
+     + "Retrieved and executed " + i + " advanced methods in " + success.Elapsed.TotalMilliseconds + " milliseconds.\n"
+     + "Retrieved " + i + " failed methods in " + fail.Elapsed.TotalMilliseconds + " milliseconds.\n"
+     + "Got suggestions " + i + " times in " + suggest.Elapsed.TotalMilliseconds + " milliseconds.\n";
 ```
 using ``` System.Diagnostics.Stopwatch ```
+and with the following extension:
+```csharp
+[Extension(Language = "en-US")]
+static class Commands
+{
+    [Sentence("Remind me to {todo} in {min} minutes")]
+    public static string RemindMe(string todo, string min)
+    {
+        return "Okay, I'll remind you to " + todo + " in " + min + " minutes.";
+    }
+
+    [Sentence("Remind me to {todo}")]
+    public static string RemindMe(string todo)
+    {
+        return "Okay, I'll remind you to " + todo + ".";
+    }
+
+    [Sentence("Hey {you}")]
+    public static string Hello(string you)
+    {
+        return "I'm " + you + ".";
+    }
+
+    [Sentence("Rappelle moi de {todo}", Language = "fr-FR")]
+    [Sentence("Rappelle moi d'{todo}", Language = "fr-FR")]
+    public static string RemindMeFR(string todo)
+    {
+        return "D'accord, je vous le rappelerai.";
+    }
+}
+```
 
 ## Results:
-### V2
-**Find and execute methods:** 74.5 ms  
-**Suggest methods:** *Unknown*
-### V1
-**Find and execute methods:** 58.1 ms  
-**Suggest methods:** 176 ms
-### Albion.Convert.Number()
-**String to integer:** 53.2 ms  
-**Integer to string:** 4.5 ms
+**Subscribing to an extension:** 0.38 ms  
+**Finding and executing a thousand methods:** 70.32 ms  
+**Finding a thousand failed methods:** 24.04 ms  
+**Suggesting methods a thousand times:** 73.50 ms
 
 ## System specs:
 ```
