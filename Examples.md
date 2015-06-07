@@ -51,8 +51,8 @@ public class Stats
 {
     public string LastCommand = "";
 
-    [Sentence("What's my last question?"]
-    public static string Last() 
+    [Sentence("What's my last question")]
+    public string Last() 
     { 
         return LastCommand;
     }
@@ -68,6 +68,6 @@ string input = "Translate 'Adieu' to English";
 stats.LastCommand = input;
 e.Ask(input);
 
-string l = e.Ask("What's my last question?").Call();
+string l = e.Ask("What's my last question").Call();
 // l == "Translate 'Adieu' to English"
 ````
