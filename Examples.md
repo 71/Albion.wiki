@@ -28,7 +28,7 @@ public static string Greet(Sentence s, string you)
 ````
 
 ## Display suggestions in a Console Application
-### The full command will be in grey, the matched text in white and the description in cyan.
+#### *The full command will be in grey, the matched text in white and the description in cyan.*
 ````csharp
 string input = Console.ReadLine();
 Console.WriteLine();
