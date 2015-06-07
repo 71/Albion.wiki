@@ -33,13 +33,13 @@ else result = (string)answer.Call();
 ## (Optional: Add extensions from PCL)
 *Warning: only a few devices can do that.*
 ```csharp
-public static void AddExtensionsFromFiles(this Albion.V2 engine, params string[] paths)
+public static void AddExtensionsFromFiles(this Engine e, params string[] paths)
 {
     foreach (string path in paths)
     {
         Assembly a = Assembly.LoadFrom(path);
         foreach (Type t in a.GetTypes())
-            if (t.IsClass && t.GetCustomAttribute(typeof(ExtensionAttribute)) != null) engine.AddExtensions(t);
+            if (t.IsClass && t.GetCustomAttribute(typeof(ExtensionAttribute)) != null) e.Subscribe(t);
     }
 }
 ```
