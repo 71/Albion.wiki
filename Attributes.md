@@ -3,6 +3,8 @@
 ```csharp
 [Extension]
 public static class Commands { }
+
+[Extension("en-US")]
 ```
 ### Named parameters:
 string **ID:** In ```A2.ExtensionID```  
@@ -17,22 +19,22 @@ public static void Command(string world) { }
 ### Named parameters:
 string **ID:** In ```A2.ID```  
 string **Description:** In ```Suggestion.Description```
-string **Lang:** Of format "en-US," overrides the default language.
+string **Lang:** Of format "en-US," overrides the default (extension's) language.
 
-## AConvert
+## Converter
 *By default, only strings are passed as parameters in a Sentence Method.*  
-*AConvert allows you to convert to something else than a string, and thus pass parameters such as integers, doubles, dates...*
+*Converter allows you to convert to something else than a string, and thus pass parameters such as integers, doubles, dates...*
 ```csharp
 // Automatically convert; supports int, double and string integers
-public static void Command([AConvert]int i) { }
+public static void Command([Converter]int i) { }
 // Manually convert
-public static void Command([AConvert()]int i) { }
+public static void Command([Converter("Number")]int i) { }
 ```
 
-### Auto - *[AConvert]*
+### Auto - *[Converter]*
 Attempts to convert using ```Albion.Convert.Auto(string)```
 
-### Manual - *[AConvert(string MethodName)]*
+### Manual - *[Convert(string MethodName)]*
 Attempts to convert using ```Albion.Convert.<s>```  
 Currently, only a few methods are included in Albion.Convert:
 - TimeSpan In(string)
