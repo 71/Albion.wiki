@@ -57,10 +57,10 @@ static class Commands
 ```
 
 ## Results:
-**Subscribing to an extension:** 0.38 ms  
-**Finding and executing a thousand methods:** 70.32 ms  
-**Finding a thousand failed methods:** 24.04 ms  
-**Suggesting methods a thousand times:** 73.50 ms
+**Subscribing to an extension:** 0.26 ms  
+**Finding and executing a thousand methods:** 70.56 ms  
+**Finding a thousand failed methods:** 23.22 ms  
+**Suggesting methods a thousand times:** 73.12 ms
 
 ## System specs:
 ```
