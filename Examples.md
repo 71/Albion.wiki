@@ -71,3 +71,14 @@ e.Ask(input);
 string l = e.Ask("What's my last question").Call();
 // l == "Translate 'Adieu' to English"
 ````
+## Use optional parameters
+````csharp
+[Sentence("Hey {you}", "Hey")]
+public static string Greet(string you = "world") 
+{ 
+    return "Hello " + you;
+}
+...
+e.Ask("Hey Greg").Call(); // returns "Hello Greg"
+e.Ask("Hey").Call(); // returns "Hello world"
+````
