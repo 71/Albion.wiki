@@ -1,4 +1,7 @@
-1. [Getting started](Home)
-2. Advanced uses
-3. Examples
-4. Import extensions at runtime
+# Main
+1. [Getting started](Getting started)
+2. [Advanced uses](Advanced uses)
+3. [Examples](Examples)
+
+# Extra
+- [Import extensions at runtime](Import extensions at runtime)
