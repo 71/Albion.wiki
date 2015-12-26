@@ -77,3 +77,19 @@ foreach (Suggestion s in engine.Suggest("", "en-US"))
 
 return sb.ToString();
 ```
+
+# Optional parameters
+Sometimes, to save space and time, you way want to use optional parameters. Well, you can.
+
+### Example
+```csharp
+[Sentence("Hey {you}", "Hey")]
+public static string Greet(string you = "world") 
+{ 
+    return "Hello " + you;
+}
+```
+```csharp
+engine.Ask("Hey Greg").Call(); // returns "Hello Greg"
+engine.Ask("Hey").Call(); // returns "Hello world"
+```
