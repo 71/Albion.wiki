@@ -63,3 +63,59 @@ public static string Greet(string you = "world")
 engine.Ask("Hey Greg").Call(); // returns "Hello Greg"
 engine.Ask("Hey").Call(); // returns "Hello world"
 ```
+
+Yes, nullables are also supported.
+```csharp
+[Sentence("Remind me to {todo} in {time}", "Hey")]
+public static string Greet(string todo, TimeSpan? time = null) 
+{
+    return time.HasValue ? "..." + time.Value : "...";
+}
+```
+
+# Parsers
+How does Albion work? When you ``Register`` to a class, every single sentence inside of it is converted to a `SentenceParser`. Those internal objects, through algorithms, will create `Tokens` of interface `IParser`.
+
+Basically, every single class that extends ``IParser`` and has the attribute `Parser` can be used to parse values needed in a sentence. It is highly recommended, however, to extend `TypeParser<T>` instead: methods will be easier to implement.
+
+When an input is given, every known `SentenceParser` will be asked if it matches, by trying to parse pieces of the input, one by one.
+
+If every match is a success, the result is stored with a "coefficient": the coefficient is calculated based on how complex the sentence is. So, if multiple sentences match for a single input, only the most relevant will be chosen. Here is a small illustration: **Hello big {world}** > **Hello {world}** > **{Anything}**
+
+## Adding your own parser
+
+### ``bool TryParse(string input, out T obj)``
+Attempt to parse `input` (**the whole string**). Returns true if the parsing is successful, and false otherwise. If it is successful, `obj` must contain the parsed value.
+
+### ```IEnumerable<string> Examples```
+When getting suggestions, Albion will fill empty variables with a random example of this list.
+
+### Example: a simple `int` parser
+```csharp
+[Parser]
+public class IntParser : TypeParser<int>
+{
+    public override IEnumerable<string> Examples
+    {
+        get
+        {
+            yield return "21";
+            yield return "1999";
+        }
+    }
+
+    protected override bool TryParse(string input, out int obj)
+    {
+        object o;
+        if (int.TryParse(s, out o))
+        {
+            obj = o;
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+}
+```
