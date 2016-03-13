@@ -1,13 +1,15 @@
-# Accessing the sentence object linked to the executing method
+# Accessing the `SentenceAttribute` linked to the executing method
 The `Sentence` object has many properties very useful for the executing method: language, id, description, ...  
-To access it, simply add a Sentence parameters to your method.
+To access it, simply add a ``SentenceAttribute`` parameters to your method.
+
+*Note:* Its place in the parameters does not matter.
 
 ### Example
 ```csharp
-// This
+// This..
 void Hello(string person) { }
-// Becomes this
-void Hello(Sentence sentence, string person) { }
+// ..becomes this
+void Hello(SentenceAttribute attr, string person) { }
 ```
 
 # Using `async` and `await`
@@ -22,60 +24,28 @@ As you see, using the wrong method doesn't affect your code. However, if you wan
 var result = answer.IsAsync ? await answer.CallAsync() : answer.Call();
 ```
 
-When using generics, no need to worry about `Answer.Returns`: the return type of the async method is given, instead of `Task<>`.
+When using generics, no need to worry about `Answer.ReturnType`: the return type of the async method is given, instead of `Task<>`.
 
 # Generics
+
 ## With `Engine.Ask<T>()`
-Ask() will be executed, but will only search methods with a return type of `T` (or `Task<T>`, if it is async).
+Ask() will be executed, but will only search methods with a return type of `T` (or `Task<T>`, if it is async). Furthermore, an `Answer<T>` will be returned, not containing the `Call<T>()` and `CallAsync<T>()` methods.
+
 ## With `Answer.Call<T>()`, `Answer.CallAsync<T>()`
-The method will execute and automatically convert `object` to `T`. If `Answer.Returns` is different than `typeof(T)`, though, an `InvalidCastException` exception will be thrown.
+The method will execute and automatically convert `object` to `T`. If `Answer.ReturnType` is different than `typeof(T)`, though, an `InvalidCastException` exception will be thrown.
 
 # Multiple languages
 When using multiple languages, here are the things that change:  
-`Engine.Ask`, `Engine.Suggest` and `Engine.Format` have two arguments: the input, and the language.
+`Engine.Ask`, and `Engine.Suggest` have two arguments: the input, and the language.
 
 # Converters
 By default, only strings are passed as parameters in a Sentence Method.  
 The ``ConverterAttribute`` attribute allows you to convert to something else than a string, and thus pass parameters such as integers, doubles, dates...
 ```csharp
-// Automatically convert; supports int, double and string integers (such as "five hundred and thirty-one")
-public static void Command([Converter]int i) { }
-// Manually convert, using the static method Albion.Converters.Number(string)
-public static void Command([Converter("Number")]int i) { }
+// Automatically convert; supports int, double, DateTime, TimeSpan and string integers (such as "five hundred and thirty-one")
+void Command(int i) { }
 // Manually convert, using the static method ExampleClass.ExampleMethod(string)
-public static void Command([Converter("ExampleMethod", Converter = typeof(ExampleClass))] int i) { }
-```
-
-# Format
-If you wish to show every sentence supported by the `Engine`, use `Format`. This method returns an array of strings formatted like this:
-```csharp
-String.Format(format, template, returnType, sentenceId, description, parameters);
-```
-
-### Example
-```csharp
-Engine.Format("'{0}' ({3}) returns '{1}'.");
-// 'hello {person}' (Greets somebody) returns 'String'.
-```
-
-# Suggest
-For a given input, suggest full sentences. Most of the time, only one property will be used: `Suggestion.Result`.  
-This array **always** has **3** elements: the string before the match, the match, the string after the match.
-
-### Example
-With the sentences "Hello {world}" (hw) and "What the hell" (wth), here's what's suggested for the input "he":
-```csharp
-hw.Result  = [ "", "He", "llo [String]" ]
-wth.Result = [ "What the ", "he", "ll" ]
-```
-This is very simple to use. By example, if you want to render suggestions in HTML:
-```csharp
-StringBuilder sb = new StringBuilder();
-
-foreach (Suggestion s in engine.Suggest("", "en-US"))
-    sb.Append("<span>{0}<b>{1}</b>{2}</span><br/>", s.Result);
-
-return sb.ToString();
+void Command([Converter("Namespace.ExampleClass.ExampleMethod")]int i) { }
 ```
 
 # Optional parameters
