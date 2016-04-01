@@ -6,8 +6,7 @@ public static void AddExtensionsFromFiles(this Engine engine, params string[] fi
     foreach (string file in files)
     {
         Assembly a = Assembly.LoadFrom(file);
-        foreach (Type t in a.GetTypes())
-            if (t.IsClass && t.GetCustomAttribute(typeof(ExtensionAttribute)) != null) engine.Subscribe(t);
+        engine.Subscribe(a.GetTypes().Where(x => x.IsClass)));
     }
 }
 ````
