@@ -4,4 +4,6 @@
 3. [Examples](Examples)
 
 # Extra
-- [Import extensions at runtime](Import-extensions-at-runtime)
+- [Benchmarks](Benchmarks)
+- [Some notes](Some-notes)
+- [Import extensions at runtime (Snippet)](Import-extensions-at-runtime)
