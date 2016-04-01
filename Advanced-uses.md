@@ -38,14 +38,14 @@ The method will execute and automatically convert `object` to `T`. If `Answer.Re
 When using multiple languages, here are the things that change:  
 `Engine.Ask`, and `Engine.Suggest` have two arguments: the input, and the language.
 
-# Converters
-By default, only strings are passed as parameters in a Sentence Method.  
-The ``ConverterAttribute`` attribute allows you to convert to something else than a string, and thus pass parameters such as integers, doubles, dates...
+# Custom Parsers
+The ``ParserAttribute`` attribute allows you to specify a specific parser for a variable.
 ```csharp
 // Automatically convert; supports int, double, DateTime, TimeSpan and string integers (such as "five hundred and thirty-one")
 void Command(int i) { }
-// Manually convert, using the static method ExampleClass.ExampleMethod(string)
-void Command([Converter("Namespace.ExampleClass.ExampleMethod")]int i) { }
+// Manually convert, using the parser ``ExampleParser``, which inherits `IParser`.
+// The other parameters are objects passed to the constructor of the parser.
+void Command([Parser(typeof(ExampleParser), "example", "constructor", "params")]int i) { }
 ```
 
 # Optional parameters
@@ -90,11 +90,15 @@ Attempt to parse `input` (**the whole string**). Returns true if the parsing is 
 ### ```IEnumerable<string> Examples```
 When getting suggestions, Albion will fill empty variables with a random example of this list.
 
+### ```int Coeff```
+When getting suggestions, Albion will calculate a coefficient. The higher it is, the higher on the list the suggestion appears. By example, a string will always be parsed, and thus will have a small coeff (of 1). However, `int`s are harder to parse and more specific; by consequence, they have a bigger coeff (100).
+
 ### Example: a simple `int` parser
 ```csharp
 [Parser]
 public class IntParser : TypeParser<int>
 {
+    public override int Coeff { get { return 1; } }
     public override IEnumerable<string> Examples
     {
         get
