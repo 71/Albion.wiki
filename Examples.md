@@ -28,13 +28,13 @@ public class Stats
 Stats stats = new Stats();
 
 Engine e = new Engine();
-e.Subscribe<Stats>(ref stats);
+e.Subscribe( stats.GetType() );
 e.Subscribe( typeof(Translator) ); // note: it doesn't exist.
 
 string input = "Translate 'Adieu' to English";
 stats.LastCommand = input;
 e.Ask(input);
 
-string l = e.Ask("What's my last question").Call();
+string l = e.Ask("What's my last question").Call(stats);
 // => "Translate 'Adieu' to English"
 ````
