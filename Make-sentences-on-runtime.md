@@ -13,7 +13,7 @@ You can now generate your own sentences in the runtime, using `Engine.Build()`.
 engine.Build("en")
       .Description("Analyze user request for a specific food.")
       .Sentence("{greeting}, I'd like some {food}",
-                food => you.IsType<string>().CustomExamples("bananas", "food", "vegetables"),
+                food => food.IsType<string>().CustomExamples("bananas", "food", "vegetables"),
                 greeting => greeting.IsType<string>().UseParser(new StringEnumParser("hello", "hey", "yo")))
       .Handler(o => "Alright, here's some " + o.food + " for you!")
 ```
